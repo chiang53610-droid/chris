@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>成为有魅力的男人</title>
+<meta name="claude:search" content="一份中文互動學習手冊，把男性聊天魅力教材整理成十個階段的山路地圖。讀者點開每個階段，看要做的事、對話示範、紅綠燈判斷與過關清單，也能搜尋 26 章全文並切換簡繁體。酒紅色封面，白底長文，類似線上課程或教科書。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c070c);--ink:light-dark(#241a1c,#f3e7e4);--dim:light-dark(#6b5a5d,#c3a9a9);--soft:light-dark(#f8ecec,#2f1018);--line:light-dark(#e6d3d5,#4d2029);--wine:light-dark(#7a1c31,#f2a6b0);--field:#5b1524;--sun:#f7b92f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"PingFang SC","PingFang TC","Microsoft YaHei","Microsoft JhengHei","Noto Sans SC","Noto Sans TC",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC","Noto Serif TC","Songti SC","Songti TC",serif;font-weight:900;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:0}h2{font-size:25px;margin:48px 0 14px}h3{font-size:20px;margin:32px 0 10px}h4{font-size:17px;margin:24px 0 8px}
+p,ul,ol{margin:0 0 16px}ul,ol{padding-inline-start:1.4em}li{margin:6px 0}a{color:var(--wine);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* 導覽 */
+#bar{position:sticky;top:0;z-index:5;background:var(--field);color:#fff}
+#bar nav{max-width:1240px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+#bar a,#bar button{flex:none;min-height:52px;display:flex;align-items:center;padding:0 12px;color:#fff;text-decoration:none;background:none;border:0;font-size:16px;cursor:pointer}
+#bar a[aria-current]{box-shadow:inset 0 -4px var(--sun)}#lang{margin-inline-start:auto}
+#sb{max-width:820px;margin:auto;padding:12px 20px 20px}#sb[hidden]{display:none}
+#q{width:100%;height:48px;padding:0 14px;border:0;border-radius:4px;background:#fff;color:#241a1c;font-size:17px}
+#hits{max-height:60vh;overflow:auto}#hits a{display:block;min-height:0;padding:10px 0;border-bottom:1px solid #ffffff30;line-height:1.5}#hits b{display:block;color:var(--sun);font-size:14px}
+/* 版面 */
+.js .v:not(.on){display:none}
+.v:not(.home){max-width:820px;margin:auto;padding:0 20px 56px}
+.wrap{max-width:1240px;margin:auto;padding:8px 20px 48px}
+.v>header{background:var(--field);color:#fff;margin:0 calc(50% - 50vw) 28px;padding:36px max(20px,calc(50vw - 390px))}
+.num{color:var(--sun);font-weight:700;margin:0 0 6px}.lead{font-size:20px;margin-top:14px}.lead p{margin:0}
+#step{max-width:820px;margin:16px auto 20px;padding:0 20px;display:grid;grid-template-columns:repeat(10,1fr);gap:4px}#step[hidden]{display:none}
+#step a{height:44px;display:grid;place-items:center;background:var(--soft);text-decoration:none;font-weight:700}#step a[aria-current]{background:var(--sun);color:#241a1c}
+#pn{max-width:820px;margin:auto;padding:0 20px 72px;display:flex;gap:12px;justify-content:space-between}#pn a{flex:0 1 48%;padding:14px 16px;background:var(--soft);text-decoration:none;font-weight:700}#pn a:last-child{text-align:end;margin-inline-start:auto}
+/* 首頁 */
+.hero{background:var(--field);color:#fff;overflow:hidden}.hero .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}.hero .in>div{padding:32px 8px 32px 24px}.hero p{font-size:18px;margin:18px 0}
+.hero svg{display:block;width:100%;overflow:visible}.hero .in>div{position:relative;z-index:1}svg a circle{fill:#fff}svg a:hover circle,svg a:focus circle{fill:var(--sun)}svg text{text-anchor:middle;font-weight:800;font-family:inherit}.n{fill:#5b1524;font-size:26px}.l{fill:#fff;font-size:25px;paint-order:stroke;stroke:#5b1524;stroke-width:6px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;margin:0 10px 10px 0;background:var(--sun);color:#241a1c;font-weight:700;text-decoration:none}.b2{background:#fff}
+.acts section{display:grid;grid-template-columns:120px 1fr;border-top:3px solid var(--wine)}.acts h3{margin:16px 0}
+.row,.cap{display:grid;grid-template-columns:36px 7em 1.5fr 1fr;gap:12px;align-items:center}.row{min-height:56px;padding:8px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.row b{width:32px;height:32px;border-radius:50%;background:var(--field);color:#fff;display:grid;place-items:center}.row:hover{background:var(--soft)}.row em,.cap em{font-style:normal;color:var(--dim)}.cap{margin:0 0 6px 120px;color:var(--dim);font-size:15px}
+.band{background:var(--soft)}.form{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:20px}.form b{display:block;font-size:20px;color:var(--wine)}.form span{color:var(--dim);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+/* 內文 */
+blockquote{margin:0 0 18px;padding:14px 18px;background:var(--soft)}blockquote>:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:16px;line-height:1.6}th{text-align:start;background:var(--field);color:#fff;font-size:15px}th,td{padding:10px 12px;vertical-align:top;overflow-wrap:anywhere}td{border-bottom:1px solid var(--line)}.pair td:first-child{width:38%}
+.chat{margin:0 0 22px;padding:16px;background:var(--soft);display:grid;gap:10px}.chat p{margin:0;display:flex;gap:8px;align-items:flex-start;max-width:88%}.chat b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:var(--line)}.chat span{padding:6px 14px;border-radius:4px 16px 16px;background:var(--bg)}.chat .me{justify-self:end;flex-direction:row-reverse}.chat .me span{background:var(--field);color:#fff;border-radius:16px 4px 16px 16px}.chat .me b{background:var(--sun);color:#241a1c}.chat i{font-style:normal;font-size:14px;opacity:.8}
+.ck{list-style:none;margin-inline-start:-1.4em}.ck label{display:flex;gap:12px;padding:8px 0;cursor:pointer}.ck input{flex:none;width:22px;height:22px;margin:4px 0 0;accent-color:#7a1c31}.ck p{margin:0}
+.gist{background:var(--soft);padding:20px 24px 8px;margin-bottom:24px}.gist h2{margin:0 0 8px;font-size:21px}.use{font-weight:700}
+.fix{border:2px solid var(--sun);padding:12px 16px}
+details{margin:0 0 20px;border-block:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}summary::before{content:"＋";margin-inline-end:8px}details[open] summary::before{content:"－"}.toc a,.idx a{display:block;padding:9px 0;text-decoration:none;border-top:1px solid var(--line)}
+.flow{display:flex;flex-wrap:wrap;gap:8px}.flow span{padding:6px 12px;background:var(--soft)}.flow span:not(:last-child)::after{content:" →"}
+pre{overflow-x:auto;background:var(--soft);padding:14px;font-size:14px;line-height:1.6}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.hit{outline:3px solid var(--sun);outline-offset:4px}
+@media(max-width:860px){.acts section{display:block}.cap{display:none}.acts h3{margin:14px 0 4px}}
+@media(max-width:680px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.hero .in>div{padding:28px 20px 0}.row{grid-template-columns:36px 1fr;gap:2px 12px}.row span,.row em{grid-column:2}.row em{font-size:15px}.row em::before{content:"完成："}
+.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:2px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l) "：";color:var(--dim);font-size:14px}.stack td:first-child{font-weight:700}.stack td:empty{display:none}#step a{font-size:15px}}
+</style></head><body>
+<div id="bar"><nav aria-label="主選單"><a href="#home">地圖</a><a href="#lights">紅綠燈</a><a href="#stuck">卡住了</a><a href="#plan">練習</a><a href="#full">全文</a><button id="sbtn" aria-expanded="false" aria-controls="sb">搜尋</button><button id="lang">繁體</button></nav>
+<div id="sb" hidden><input id="q" type="search" aria-label="搜尋全文" placeholder="輸入關鍵字，例如：已讀不回"><div id="hits" aria-live="polite"></div></div></div>
+<div id="step" hidden></div>
+<main>%%BODY%%</main>
+<div id="pn"></div>
+<script>{
+const $=i=>document.getElementById(i),root=document.documentElement;root.classList.add('js');
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+// 簡繁切換：頁面原文是繁體，簡體由字表轉換
+const A=[...'%%A%%'],B=[...'%%B%%'],M=new Map(A.map((c,i)=>[c,B[i]]));
+const W={计画:'计划',规画:'规划',萤幕:'屏幕',搜寻:'搜索',软体:'软件',想像:'想象',记帐:'记账',影片:'视频',讯息:'消息'};
+const simp=s=>s.replace(/[\u3000-\u9fff]/g,c=>M.get(c)||c).replace(/着(名|作)|显着/g,m=>m.replace('着','著')).replace(/计画|规画|萤幕|搜寻|软体|想像|记帐|影片|(?<!即)讯息/g,m=>W[m]);
+const nodes=[],attrs=[];
+{const w=document.createTreeWalker(document.body,4,n=>n.parentNode.closest('script,#lang,#hits')?2:1);while(w.nextNode())if(/[\u3000-\u9fff]/.test(w.currentNode.data))nodes.push([w.currentNode,w.currentNode.data])}
+for(const e of document.querySelectorAll('[data-l],[data-t],[placeholder],[aria-label]'))for(const a of['data-l','data-t','placeholder','aria-label'])if(e.hasAttribute(a))attrs.push([e,a,e.getAttribute(a)]);
+let lang=get('lang')||'s';
+const T=s=>lang==='s'?simp(s):s;
+const paint=()=>{for(const[n,t]of nodes)n.data=T(t);for(const[e,a,t]of attrs)e.setAttribute(a,T(t));$('lang').textContent=lang==='s'?'繁體':'简体';root.lang=lang==='s'?'zh-Hans':'zh-Hant';document.title=T('成為有魅力的男人')};
+paint();
+$('step').innerHTML=Array.from({length:10},(_,i)=>`<a href="#s${i+1}">${i+1}</a>`).join('');
+const V=[...document.querySelectorAll('.v')],S=V.filter(v=>v.matches('.stage')),F=V.filter(v=>v.matches('.full'));
+const show=()=>{let t=$(decodeURIComponent(location.hash.slice(1)))||$('home');let v=t.closest('.v');if(!v){v=$('home');t=v}
+ for(const x of V)x.classList.toggle('on',x===v);
+ const cur=v.matches('.full')?'full':v.id;for(const a of document.querySelectorAll('#bar a,#step a'))a.hash==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ $('step').hidden=!v.matches('.stage');
+ const L=v.matches('.stage')?S:v.matches('.full')?F:[],i=L.indexOf(v);$('pn').replaceChildren();
+ for(const[x,p]of[[L[i-1],'← '],[L[i+1],'']])if(x){const a=document.createElement('a');a.href='#'+x.id;a.textContent=p+x.dataset.t+(p?'':' →');$('pn').append(a)}
+ if(t===v)scrollTo(0,0);else t.scrollIntoView()};
+addEventListener('hashchange',show);show();
+$('lang').onclick=()=>{lang=lang==='s'?'t':'s';set('lang',lang);paint();show();find()};
+for(const c of document.querySelectorAll('.ck input')){c.checked=get(c.id)==='1';c.onchange=()=>set(c.id,c.checked?'1':'0')}
+// 搜尋
+let idx;const find=()=>{const q=simp($('q').value.trim());const H=$('hits');H.replaceChildren();if(!q)return;
+ idx??=[...document.querySelectorAll('.v:not(.home) :is(h2,h3,p,li,tr)')].filter(e=>!e.querySelector('p,li')).map(e=>[e,simp(e.textContent)]);
+ const r=idx.filter(x=>x[1].includes(q));const n=document.createElement('p');n.textContent=T(r.length?`找到 ${r.length} 處`+(r.length>40?'，顯示前 40 處':''):'找不到，換個關鍵字試試');H.append(n);
+ for(const[e]of r.slice(0,40)){const v=e.closest('.v'),a=document.createElement('a'),b=document.createElement('b'),s=e.textContent,k=Math.max(0,simp(s).indexOf(q)-20);b.textContent=v.dataset.t;a.append(b,(k?'…':'')+s.slice(k,k+70));a.href='#'+v.id;
+ a.onclick=()=>{toggle(false);setTimeout(()=>{for(let d=e;d=d.parentElement?.closest('details');)d.open=true;e.scrollIntoView({block:'center'});e.classList.add('hit');setTimeout(()=>e.classList.remove('hit'),2500)},60)};H.append(a)}};
+const toggle=o=>{$('sb').hidden=!o;$('sbtn').setAttribute('aria-expanded',o);if(o)$('q').focus()};
+$('sbtn').onclick=()=>toggle($('sb').hidden);$('q').oninput=find;addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+}</script></body></html>

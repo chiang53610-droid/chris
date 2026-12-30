@@ -205,8 +205,108 @@ mp={k:v for k,v in mp.items() if k!=v and len(v)==1}; mp.update({'妳':'你','�
 page=R('page.html').replace('%%BODY%%',body).replace('%%A%%',''.join(mp)).replace('%%B%%',''.join(mp.values()))
 open('../魅力教材_易讀版.html','w',encoding='utf-8').write(page)
 # ---------- Markdown 版 ----------
-g=re.sub(r'<!-- page: (\w+) \| (.*?) \|.*?-->\n',lambda m:f'\n<a id="{m.group(1)}"></a>\n\n# {names[m.group(1)] if m.group(1) in names and m.group(1)[1:].isdigit() else m.group(2)}\n\n',guide)
-rows='\n'.join(f'| [{n}](#s{n}) | {STAGE[n-1]} | {DO[n-1]} | {OK[n-1]} |' for n in range(1,11))
-nt=re.sub(r'(?m)^','',R('build.py').split("+md('''",1)[1].split("''')",1)[0])
-open('../魅力教材_易讀版.md','w',encoding='utf-8').write(f'# 成為有魅力的男人\n\n> 前半是十個階段的行動地圖，後半是完整原文。\n\n| 階段 | 名稱 | 你要做的事 | 完成的樣子 |\n|---|---|---|---|\n{rows}\n{g}\n\n<a id="notes"></a>\n\n# 本版改了什麼\n{nt}\n\n---\n\n'+src)
+def mdlayout(t):
+    t=re.sub(r'```mermaid.*?```',lambda m:'**'+' → '.join(re.findall(r'\[([^\]]+)\]',m.group(0)))+'**',t,flags=re.S)
+    out,code=[],False
+    for l in t.split('\n'):
+        if l.startswith('```'): code=not code
+        if not code and not l.startswith(('|','#','<','```')):
+            x=re.match(r'(\s*(?:- |\d+\. |> ?)?)',l).group(1)
+            pad='> ' if x.startswith('>') else ' '*len(x)
+            l=spread(l).replace('<br>','  \n'+pad)
+            l=re.sub(r'^(\s*)- ☐ ',r'\1- [ ] ',l)
+        # 對話逐句換行
+        if out and not code and re.match(r'> ?(她|你|事實|感受|故事|想像)：',l) and out[-1].startswith('>') and out[-1].strip()!='>': out[-1]=out[-1].rstrip()+'  '
+        # 清單、表格前補空行
+        if out and not code and out[-1].strip() and re.match(r'(- |\d+\. |\|)',l) and not re.match(r'\s*(- |\d+\. |\||>)',out[-1]) and not out[-1].startswith(' ') and '\n' not in out[-1]: out.append('')
+        out.append(l)
+    return re.sub(r'\n{3,}','\n\n','\n'.join(out)).strip()
+g=[];tocg=[]
+for m in re.finditer(r'<!-- page: (\w+) \| (.*?) \|.*?-->\n(.*?)(?=<!-- page:|\Z)',guide,re.S):
+    i,ti,b=m.groups(); st=i[0]=='s' and i[1:].isdigit(); ti=names[i] if st else ti
+    g.append(f'<a id="{i}"></a>\n\n## {ti}\n\n'+mdlayout(re.sub(r'(?m)^## ','### ',b))); tocg.append((st,f'- [{ti}](#{i})'))
+f=[];tocf=[]
+for p in re.split(r'(?m)^(?=# )',src)[2:]:
+    h,b=p.split('\n',1); h=h[2:].strip()
+    if h=='附錄': continue
+    c=re.match(r'第 (\d+) 章',h); a=re.match(r'附錄 ([A-J])',h); part=re.match('第[一二三四五六七]部',h)
+    i='ch'+c.group(1) if c else 'app'+a.group(1) if a else 'ch0' if h.startswith('第〇部') else 'end' if h.startswith('結語') else 'part'+str(len(tocf))
+    pts=[]
+    def grab(m): pts.extend(re.sub(r'[；。]$','',x.strip()) for x in cut(m.group(1).strip(),'；。')); return ''
+    b=re.sub(r'(?m)^\*\*(?:本章小結|補充小結)\*\*：(.*)$',grab,b); b=re.sub(r'(?m)^---\s*$','',b)
+    b=re.sub(r'(?m)^(#{2,4}) ',r'#\1 ',b)
+    top=''
+    if c and SV[int(c.group(1))]: top+='**對應：**'+'、'.join(f'[{names[s]}](#{s})' for s in SV[int(c.group(1))])+'\n\n'
+    if pts: top+='### 先看重點\n\n'+'\n'.join('- '+x for x in pts)+'\n\n'
+    f.append(f'<a id="{i}"></a>\n\n## {h}\n\n{top}{mdlayout(b)}'); tocf.append(('\n**' if part else '- ')+(h+'**\n' if part else f'[{h}](#{i})'))
+def deep(l):
+    if not l.startswith('**深入閱讀：**') : return l
+    return re.sub(r'(?<![\[#])(?:第 (\d+) 章|附錄 ([A-J]))',lambda m:f'[{m.group(0)}](#{"ch"+m.group(1) if m.group(1) else "app"+m.group(2)})',l)
+gt='\n'.join(deep(l) for l in '\n\n---\n\n'.join(g).split('\n'))
+nt=R('build.py').split("+md(\'\'\'",1)[1].split("\'\'\')",1)[0].replace('## ','### ').replace('；對話改成聊天泡泡；流程圖改為文字步驟','；流程圖改為文字步驟')
+rows='\n'.join(f'| {n} | [{STAGE[n-1]}](#s{n}) | {DO[n-1]} | {OK[n-1]} |' for n in range(1,11))
+J='\n'.join
+doc=f"""# 成為有魅力的男人
+
+> 十個階段，從站穩自己到經營長久。每一步都說清楚：做什麼、怎麼說、什麼時候往前、什麼時候停。
+
+## 全局地圖
+
+前兩步是地基，任何時候都要回來補。後面八步按順序走；她的反應變冷，就退回上一步。
+
+| 階段 | 名稱 | 你要做的事 | 完成的樣子 |
+|---|---|---|---|
+{rows}
+
+### 魅力是相乘的，缺一項就掉很多
+
+| 能力 | 少了它 |
+|---|---|
+{J(f'| {x} | {y} |' for x,y in FORM)}
+
+### 怎麼用
+
+1. 到[「我現在卡住了」](#stuck)找到最像你的那句。
+2. 只讀那個階段，做完「這週練什麼」。
+3. 勾完過關清單，再往下一步。
+4. 想知道為什麼，照「深入閱讀」的章節編號看後半的原文。
+
+## 目錄
+
+### 第一篇　行動地圖
+
+{J(x for s,x in tocg if s)}
+
+**隨身工具**
+
+{J(x for s,x in tocg if not s)}
+- [本版改了什麼](#notes)
+
+### 第二篇　完整全文
+
+{J(tocf)}
+
+---
+
+# 第一篇　行動地圖
+
+{gt}
+
+---
+
+<a id="notes"></a>
+
+## 本版改了什麼
+
+{nt.strip()}
+
+---
+
+# 第二篇　完整全文
+
+{(chr(10)*2+'---'+chr(10)*2).join(f)}
+"""
+doc=re.sub(r'\n{3,}','\n\n',doc)
+open('../魅力教材_易讀版.md','w',encoding='utf-8').write(doc)
+lost=set(re.findall(r'\]\(#([\w-]+)\)',doc))-set(re.findall(r'<a id="([\w-]+)"',doc)); assert not lost,lost
 print(len(page)//1024,'K chars; views',len(allv),'links',links)
